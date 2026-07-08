@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Booster Buat Chintia! ☀️</title>
+    <!-- Font Kekinian & Lucu -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-yellow: #fffdf0;
+            --bubblegum-pink: #ff85a2;
+            --soft-blue: #a2d2ff;
+            --happy-orange: #ffb703;
+            --dark-text: #2b2d42;
+            --card-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--bg-yellow);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 20px 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Header Gemas */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: var(--bubblegum-pink);
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--soft-blue);
+        }
+        header p {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: #6c757d;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Main Container Box */
+        .main-card {
+            background: var(--card-white);
+            border: 3px solid var(--dark-text);
+            border-radius: 28px;
+            box-shadow: 8px 8px 0px var(--dark-text);
+            width: 100%;
+            max-width: 420px;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- KOTAK AREA ANIMASI EMOTICON --- */
+        .image-track {
+            width: 100%;
+            height: 140px;
+            margin: 10px 0;
+            background: rgba(255, 133, 162, 0.1);
+            border-radius: 20px;
+            border: 2px dashed var(--bubblegum-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Teks Emoji Ukuran Besar */
+        .emoji-display {
+            font-size: 4.5rem;
+            user-select: none;
+            display: inline-block;
+        }
+
+        /* --- VARIASI ANIMASI CSS BERGERAK --- */
+        /* 1. Animasi Melompat-lompat Lucu */
+        .anim-bounce {
+            animation: cuteBounce 0.6s ease infinite alternate;
+        }
+        @keyframes cuteBounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+
+        /* 2. Animasi Goyang Kiri Kanan (Dance) */
+        .anim-wiggle {
+            animation: cuteWiggle 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes cuteWiggle {
+            0% { transform: rotate(-10deg); }
+            100% { transform: rotate(10deg); }
+        }
+
+        /* 3. Animasi Detak Jantung / Mengembang (Hugs/Love) */
+        .anim-pulse {
+            animation: cutePulse 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes cutePulse {
+            0% { transform: scale(0.95); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* Pesan Penyemangat */
+        .quote-box {
+            background-color: var(--bg-yellow);
+            border: 2px solid var(--dark-text);
+            border-radius: 18px;
+            padding: 15px;
+            margin: 20px 0;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .quote-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--dark-text);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Tombol Utama Interaktif */
+        .btn-booster {
+            background-color: var(--happy-orange);
+            color: var(--dark-text);
+            border: 3px solid var(--dark-text);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--dark-text);
+            transition: 0.1s ease;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .btn-booster:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px var(--dark-text);
+        }
+        .btn-pink { background-color: var(--bubblegum-pink); color: white; }
+        .btn-blue { background-color: var(--soft-blue); }
+
+        /* Gacha Section */
+        .gacha-zone {
+            margin-top: 25px;
+            border-top: 2px dashed #ccc;
+            padding-top: 20px;
+        }
+        .gacha-title {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 12px;
+        }
+
+        /* Partikel Emoji Meledak Menyebar Saat Di-klik */
+        .floating-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 2rem;
+            animation: explodeOut 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes explodeOut {
+            0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+
+        /* Footer Keterangan */
+        footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #a6a6a6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mood Booster Station 🧸</h1>
+        <p>Daripada cemberut, mending klik tombol di bawah! 👇</p>
+    </header>
+
+    <div class="main-card">
+        <!-- Area Tampilan Emoji Bergerak (Tanpa Gambar File Luar) -->
+        <div class="image-track">
+            <div class="emoji-display anim-bounce" id="emojiBox">🐱</div>
+        </div>
+        
+        <!-- Kotak Pesan Semangat -->
+        <div class="quote-box">
+            <p class="quote-text" id="quoteText">Hai sayang! Kalau kamu lagi capek, badmood, atau butuh energi ekstra... Klik tombol kuning di bawah ya! 🥰</p>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <button class="btn-booster" onclick="generateBoost(event)">Klik Kalau Lagi Capek! ⚡</button>
+        
+        <div class="gacha-zone">
+            <p class="gacha-title">Atau butuh pelukan virtual? 🧁</p>
+            <button class="btn-booster btn-pink" onclick="triggerHugs(event)">Kirim Virtual Hugs 🤗</button>
+            <button class="btn-booster btn-blue" onclick="popRandomEmoji(event)">Gacha Emot Lucu 🎁</button>
+        </div>
+    </div>
+
+    <footer>
+        Dibuat khusus untuk balikin senyumnya Chintia • Panji 2026
+    </footer>
+
+    <script>
+        // --- DATABASE KATA, EMOJI, DAN JENIS GERAKANNYA ---
+        const boosterData = [
+            { 
+                emoji: "🐱", 
+                animation: "anim-wiggle", // Kucingnya goyang-goyang ceria
+                text: "Semangat ya pacarku! Jangan lupa senyum hari ini, senyumanmu itu separuh energi aku tahu! ✨" 
+            },
+            { 
+                emoji: "🐰", 
+                animation: "anim-bounce", // Kelincinya lompat-lompat manja
+                text: "Capek ya? Gapapa, istirahat dulu sebentar. Kamu udah melakukan yang terbaik kok hari ini! Proud of you! 🤍" 
+            },
+            { 
+                emoji: "🧸", 
+                animation: "anim-pulse", // Beruangnya membesar mengecil penuh kasih sayang
+                text: "Inget ya, ada Panji di sini yang selalu dukung dan sayang sama kamu dalam keadaan apapun! ❤️" 
+            },
+            { 
+                emoji: "🧋", 
+                animation: "anim-bounce", 
+                text: "Isi ulang energi kamu dulu! Anggap aja ini kiriman boba virtual rasa sayang paling manis dari aku! 🍩" 
+            }
+        ];
+
+        const cuteEmojis = ["🍡", "🍦", "🌸", "⭐", "🎀", "🧸", "🎈", "🐥", "🦊", "🍟", "🍓", "🍀"];
+        let lastIndex = -1;
+
+        // Fungsi pembantu untuk mereset dan mengganti gaya animasi
+        function updateEmojiAnimation(emoji, animationClass) {
+            const el = document.getElementById("emojiBox");
+            el.innerText = emoji;
+            // Hapus semua class animasi yang ada sebelumnya
+            el.className = "emoji-display";
+            // Tambahkan animasi baru setelah jeda mikro agar browser mendeteksi perubahan
+            void el.offsetWidth; 
+            el.classList.add(animationClass);
+        }
+
+        // Tombol Acak Semangat
+        function generateBoost(event) {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * boosterData.length);
+            } while (randomIndex === lastIndex);
+            
+            lastIndex = randomIndex;
+            const selected = boosterData[randomIndex];
+            
+            updateEmojiAnimation(selected.emoji, selected.animation);
+            document.getElementById("quoteText").innerText = selected.text;
+
+            createExplosion(event, ["✨", "💖", "🌟", "⭐"]);
+        }
+
+        // Tombol Virtual Hugs
+        function triggerHugs(event) {
+            updateEmojiAnimation("🫂", "anim-pulse"); // Efek berdenyut hangat
+            document.getElementById("quoteText").innerText = "Kirim pelukan paling hangaaat buat Chintia! *puk-puk* Semua bakal baik-baik aja, Sayang. Semangat lagi ya! 🤗❤️";
+            createExplosion(event, ["❤️", "💖", "🤗", "🥰"]);
+        }
+
+        // Tombol Gacha Emot
+        function popRandomEmoji(event) {
+            const randomCute = cuteEmojis[Math.floor(Math.random() * cuteEmojis.length)];
+            
+            updateEmojiAnimation("🎁", "anim-wiggle"); // Kado bergoyang-goyang girang
+            document.getElementById("quoteText").innerText = "Ciee dapet emot gacha keberuntungan: [" + randomCute + "] ! Semoga hari kamu makin ceria ya! ✨";
+            
+            createExplosion(event, [randomCute, "🎉", "✨", "🎈"]);
+        }
+
+        // Efek Partikel Meledak Menyebar
+        function createExplosion(event, emojiArray) {
+            const amount = 15; 
+            for (let i = 0; i < amount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('floating-emoji');
+                
+                petal.innerText = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+                
+                petal.style.left = (event.clientX || window.innerWidth / 2) + 'px';
+                petal.style.top = (event.clientY || window.innerHeight / 2) + 'px';
+                
+                const randomX = Math.floor(Math.random() * 300 - 150) + 'px';
+                const randomY = Math.floor(Math.random() * -300 - 50) + 'px';
+                
+                petal.style.setProperty('--x', randomX);
+                petal.style.setProperty('--y', randomY);
+                
+                document.body.appendChild(petal);
+                
+                setTimeout(() => { petal.remove(); }, 1200);
+            }
+        }
+    </script>
+</body>
+</html>
